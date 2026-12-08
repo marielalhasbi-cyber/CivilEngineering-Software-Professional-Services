@@ -1,0 +1,1652 @@
+<!-- =========================================================================
+     CIVIL ENGINEERING SOFTWARE PROFESSIONAL SERVICES — WORDPRESS READY BLOCK
+     Cara Pasang di WordPress:
+     1. Buka Halaman (Pages -> Add New) di WordPress.
+     2. Tambahkan blok "Custom HTML" (atau widget "HTML" di Elementor).
+     3. Tempelkan seluruh kode di bawah ini, lalu klik Publish / Update.
+     ========================================================================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+  window.tailwind = window.tailwind || {};
+  window.tailwind.config = {
+    important: '#cesps-wp-app',
+    corePlugins: {
+      preflight: false // Mencegah reset CSS Tailwind merusak header/footer tema WordPress
+    },
+    theme: {
+      extend: {
+        colors: {
+          'brand-olive': '#6d8f2a',
+          'brand-lime': '#d8ee8e',
+          'toggle-cream': '#f7f8dc',
+          'toggle-lime': '#e2ee9f',
+          'toggle-ink': '#1c2316',
+          'amber-glow': '#db8c45',
+          'light-primary': '#496800',
+          'light-on-primary': '#FFFFFF',
+          'light-primary-container': '#E2EE9F',
+          'light-on-primary-container': '#131F00',
+          'light-surface': '#F4F6F9',
+          'light-on-surface': '#14202F',
+          'light-outline-variant': '#C4C9B5',
+          'dark-primary': '#D8EE8E',
+          'dark-on-primary': '#1C2316',
+          'dark-surface': '#0B1426'
+        },
+        fontFamily: {
+          'display': ['"Instrument Sans"', 'sans-serif'],
+          'headline': ['"Instrument Sans"', 'sans-serif'],
+          'title': ['"Instrument Sans"', 'sans-serif'],
+          'body': ['"Instrument Sans"', 'sans-serif'],
+          'label': ['"Instrument Sans"', 'sans-serif']
+        },
+        fontSize: {
+          'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '600' }],
+          'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+          'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+          'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+          'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+          'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+          'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+          'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+          'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }]
+        }
+      }
+    }
+  };
+</script>
+
+<style>
+  /* Seluruh variabel & styling diisolasi ke #cesps-wp-app agar aman di dalam tema WordPress */
+  #cesps-wp-app {
+    --u: min(calc(100vw / 1600), calc(900px / 900));
+    --k: 1;
+    --k2: 1;
+    --dip: 0;
+    --sink: 0px;
+    --ink: color-mix(in srgb, #14202f calc((1 - var(--k)) * 100%), #ffffff);
+    --nav: color-mix(in srgb, #1b2736 calc((1 - var(--k)) * 100%), #eef1f6);
+    --soft: color-mix(in srgb, #3e475b calc((1 - var(--k)) * 100%), #dfe5ee);
+    --page-bg: color-mix(in srgb, #f4f6f9 calc((1 - var(--k)) * 100%), #0b1426);
+    --card-bg: color-mix(in srgb, #ffffff calc((1 - var(--k)) * 100%), #131b2e);
+    --card-soft: color-mix(in srgb, #f4f6f9 calc((1 - var(--k)) * 100%), #192338);
+    --border-mix: color-mix(in srgb, #c4c9b5 calc((1 - var(--k)) * 100%), rgba(255, 255, 255, 0.14));
+    --accent-mix: color-mix(in srgb, #496800 calc((1 - var(--k)) * 100%), #d8ee8e);
+    --accent-ink: color-mix(in srgb, #ffffff calc((1 - var(--k)) * 100%), #1c2316);
+    --pill-bg: color-mix(in srgb, #e2ee9f calc((1 - var(--k)) * 100%), rgba(216, 238, 142, 0.16));
+    --pill-ink: color-mix(in srgb, #131f00 calc((1 - var(--k)) * 100%), #e4fb99);
+
+    background-color: var(--page-bg);
+    color: var(--ink);
+    font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+  #cesps-wp-app *, #cesps-wp-app *::before, #cesps-wp-app *::after {
+    box-sizing: border-box;
+  }
+
+  #cesps-wp-app .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+
+  /* Hero Section */
+  #cesps-wp-app .cesps-hero {
+    position: relative;
+    height: 88vh;
+    min-height: 580px;
+    max-height: 920px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #0b1426;
+  }
+
+  #cesps-wp-app .cesps-layer,
+  #cesps-wp-app .cesps-layer img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #cesps-wp-app .cesps-layer img {
+    display: block;
+    object-fit: cover;
+    object-position: 50% 62%;
+  }
+
+  #cesps-wp-app .cesps-sky img {
+    filter: blur(calc(7 * var(--u)));
+    transform: scale(1.06);
+  }
+
+  #cesps-wp-app #cesps-skyN {
+    opacity: var(--k);
+  }
+
+  #cesps-wp-app .cesps-home-scene {
+    will-change: transform;
+    transform: translate3d(0, var(--sink, 0px), 0);
+  }
+
+  #cesps-wp-app .cesps-home-scene .set {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+
+  #cesps-wp-app .cesps-home-scene .set.is-on {
+    visibility: visible;
+  }
+
+  #cesps-wp-app .cesps-ground-mask {
+    -webkit-mask-image: linear-gradient(transparent 48%, #000 66%);
+    mask-image: linear-gradient(transparent 48%, #000 66%);
+  }
+
+  #cesps-wp-app .cesps-hero-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, rgba(244, 246, 249, 0.55) calc((1 - var(--k)) * 100%), rgba(11, 20, 38, 0.58)) 0%,
+      transparent 38%,
+      transparent 58%,
+      color-mix(in srgb, rgba(244, 246, 249, 0.45) calc((1 - var(--k)) * 100%), rgba(11, 20, 38, 0.72)) 100%
+    );
+  }
+
+  #cesps-wp-app .cesps-tilt {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(calc(9 * var(--u)));
+    backdrop-filter: blur(calc(9 * var(--u)));
+    -webkit-mask-image: linear-gradient(transparent 70%, #000 92%);
+    mask-image: linear-gradient(transparent 70%, #000 92%);
+  }
+
+  #cesps-wp-app #cesps-fog {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Lapisan Awan CSS Permanen (Anti-hilang saat ditempel ke WordPress Custom HTML) */
+  #cesps-wp-app .cesps-clouds-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #cesps-wp-app .cesps-cloud {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(22px);
+    will-change: transform, opacity;
+  }
+
+  #cesps-wp-app .cesps-cloud-1 {
+    top: 10%;
+    left: -15%;
+    width: 420px;
+    height: 120px;
+    background: radial-gradient(ellipse at center, color-mix(in srgb, rgba(255,255,255,0.85) calc((1 - var(--k)) * 100%), rgba(168,188,230,0.34)) 0%, transparent 72%);
+    animation: cespsCloudSway1 14s ease-in-out infinite alternate;
+  }
+
+  #cesps-wp-app .cesps-cloud-2 {
+    top: 24%;
+    right: -12%;
+    width: 480px;
+    height: 140px;
+    background: radial-gradient(ellipse at center, color-mix(in srgb, rgba(255,250,242,0.8) calc((1 - var(--k)) * 100%), rgba(145,168,214,0.3)) 0%, transparent 72%);
+    animation: cespsCloudSway2 17s ease-in-out infinite alternate;
+  }
+
+  #cesps-wp-app .cesps-cloud-3 {
+    bottom: 14%;
+    left: 10%;
+    width: 560px;
+    height: 150px;
+    background: radial-gradient(ellipse at center, color-mix(in srgb, rgba(255,255,255,0.75) calc((1 - var(--k)) * 100%), rgba(130,152,198,0.36)) 0%, transparent 74%);
+    animation: cespsCloudSway3 12s ease-in-out infinite alternate;
+  }
+
+  #cesps-wp-app .cesps-cloud-4 {
+    bottom: 8%;
+    right: 6%;
+    width: 500px;
+    height: 135px;
+    background: radial-gradient(ellipse at center, color-mix(in srgb, rgba(255,247,235,0.78) calc((1 - var(--k)) * 100%), rgba(219,140,69,0.22)) 0%, transparent 72%);
+    animation: cespsCloudSway1 15s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes cespsCloudSway1 {
+    0%   { transform: translate3d(-25px, -8px, 0) scale(1); }
+    50%  { transform: translate3d(35px, 10px, 0) scale(1.06); }
+    100% { transform: translate3d(85px, -6px, 0) scale(1.02); }
+  }
+
+  @keyframes cespsCloudSway2 {
+    0%   { transform: translate3d(20px, 8px, 0) scale(1.04); }
+    50%  { transform: translate3d(-40px, -10px, 0) scale(0.98); }
+    100% { transform: translate3d(-90px, 6px, 0) scale(1.05); }
+  }
+
+  @keyframes cespsCloudSway3 {
+    0%   { transform: translate3d(-30px, 6px, 0) scale(1); }
+    50%  { transform: translate3d(25px, -12px, 0) scale(1.08); }
+    100% { transform: translate3d(60px, 5px, 0) scale(1.01); }
+  }
+
+  #cesps-wp-app .cesps-ui {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  #cesps-wp-app .cesps-ui a,
+  #cesps-wp-app .cesps-ui button {
+    pointer-events: auto;
+  }
+
+  #cesps-wp-app .cesps-bar {
+    width: 100%;
+    max-width: 1440px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 32px 0;
+    color: var(--nav);
+  }
+
+  #cesps-wp-app .cesps-nav-links {
+    opacity: calc(1 - var(--dip) * 0.82);
+  }
+
+  #cesps-wp-app .cesps-hero-cta {
+    background: color-mix(in srgb, #0d1117 calc((1 - var(--k)) * 100%), #ffffff);
+    color: color-mix(in srgb, #ffffff calc((1 - var(--k)) * 100%), #0d1117);
+    opacity: calc(1 - var(--dip) * 0.62);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.25s ease-out;
+  }
+
+  #cesps-wp-app .cesps-hero-cta:hover {
+    transform: translateY(-1px);
+  }
+
+  #cesps-wp-app .cesps-hero-h1 {
+    margin: clamp(24px, 5vh, 56px) 0 0;
+    text-align: center;
+    font-size: clamp(30px, 4.2vw, 62px);
+    line-height: 1.09;
+    font-weight: 500;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    padding: 0 20px;
+  }
+
+  #cesps-wp-app .cesps-hero-h1 .l1,
+  #cesps-wp-app .cesps-hero-h1 .y {
+    opacity: calc(1 - var(--dip) * 0.8);
+  }
+
+  #cesps-wp-app .cesps-hero-h1 i {
+    font-style: normal;
+    color: color-mix(in srgb, #14202f calc((1 - var(--k2)) * 42%), color-mix(in srgb, #ffffff calc(var(--k2) * 100%), #7c8794));
+  }
+
+  #cesps-wp-app .cesps-dock {
+    margin-top: auto;
+    padding: 0 16px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  #cesps-wp-app .cesps-toggle {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(524px, 100%);
+    height: 82px;
+    padding: 2px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(20, 28, 42, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  #cesps-wp-app .cesps-toggle button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 13px;
+    border: none;
+    background: transparent;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  #cesps-wp-app .cesps-toggle button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(160deg, #f7f8dc, #e2ee9f 90%);
+    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.65);
+    opacity: var(--on);
+  }
+
+  #cesps-wp-app .cesps-toggle b,
+  #cesps-wp-app .cesps-toggle small {
+    position: relative;
+    color: color-mix(in srgb, #1c2316 calc(var(--on) * 100%), #ffffff);
+  }
+
+  #cesps-wp-app .cesps-toggle b {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+  }
+
+  #cesps-wp-app .cesps-toggle small {
+    font-size: 13px;
+    opacity: 0.92;
+  }
+
+  #cesps-wp-app #cesps-bm { --on: calc(1 - var(--k)); }
+  #cesps-wp-app #cesps-bn { --on: var(--k); }
+
+  #cesps-wp-app .cesps-cap {
+    margin: 16px 0 0;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--soft);
+    max-width: 640px;
+  }
+
+  /* Adaptive Theme Helpers */
+  #cesps-wp-app .surface-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-mix);
+  }
+
+  #cesps-wp-app .surface-soft-box {
+    background-color: var(--card-soft);
+    border: 1px solid var(--border-mix);
+  }
+
+  #cesps-wp-app .text-theme-ink { color: var(--ink); }
+  #cesps-wp-app .text-theme-soft { color: var(--soft); }
+  #cesps-wp-app .text-theme-accent { color: var(--accent-mix); }
+
+  #cesps-wp-app .bg-theme-accent {
+    background-color: var(--accent-mix);
+    color: var(--accent-ink);
+  }
+
+  #cesps-wp-app .pill-theme {
+    background-color: var(--pill-bg);
+    color: var(--pill-ink);
+    border: 1px solid var(--border-mix);
+  }
+
+  #cesps-wp-app .window-panel {
+    display: none;
+    animation: cespsFadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  #cesps-wp-app .window-panel.active {
+    display: block;
+  }
+
+  #cesps-wp-app button {
+    cursor: pointer;
+  }
+
+  #cesps-wp-app ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @keyframes cespsFadeSlideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 820px) {
+    #cesps-wp-app { --u: 1px; }
+    #cesps-wp-app .cesps-bar { padding: 16px 16px 0; }
+    #cesps-wp-app .cesps-layer img { object-position: 72% 62%; }
+    #cesps-wp-app .cesps-toggle { height: 74px; max-width: 440px; }
+    #cesps-wp-app .cesps-toggle b { font-size: 18px; }
+    #cesps-wp-app .cesps-toggle small { font-size: 12px; }
+    #cesps-wp-app .cesps-cap { font-size: 13px; }
+  }
+</style>
+
+<!-- ==================== ROOT CONTAINER WORDPRESS ==================== -->
+<div id="cesps-wp-app" class="min-h-screen flex flex-col">
+
+  <!-- ==================== HERO & TOP NAVIGATION ==================== -->
+  <section class="cesps-hero" aria-label="Hero Layanan Teknik Sipil">
+    <div class="cesps-layer cesps-sky">
+      <img id="cesps-skyM" alt="Langit Pagi Studio" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/1600x900/F4F6F9/14202F?text=Civil+Engineering+Morning';" />
+      <img id="cesps-skyN" alt="Langit Malam Studio" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/1600x900/0B1426/D8EE8E?text=Civil+Engineering+Night';" />
+    </div>
+
+    <div class="cesps-layer cesps-home-scene">
+      <div class="set" id="cesps-setM">
+        <div class="cesps-layer cesps-ground-mask">
+          <img alt="" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80" onerror="this.style.display='none'" />
+        </div>
+        <img alt="Studio Rekayasa Sipil di Pagi Hari" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/1600x900/F4F6F9/14202F?text=Studio+Rekayasa+Sipil';" />
+      </div>
+      <div class="set is-on" id="cesps-setN">
+        <div class="cesps-layer cesps-ground-mask">
+          <img alt="" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80" onerror="this.style.display='none'" />
+        </div>
+        <img alt="Studio Rekayasa Sipil di Malam Hari" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/1600x900/0B1426/D8EE8E?text=Proyek+Konstruksi+Sipil';" />
+      </div>
+    </div>
+
+    <div class="cesps-hero-scrim"></div>
+    <div class="cesps-tilt"></div>
+    <div class="cesps-clouds-wrap" aria-hidden="true">
+      <div class="cesps-cloud cesps-cloud-1"></div>
+      <div class="cesps-cloud cesps-cloud-2"></div>
+      <div class="cesps-cloud cesps-cloud-3"></div>
+      <div class="cesps-cloud cesps-cloud-4"></div>
+    </div>
+    <canvas id="cesps-fog" aria-hidden="true"></canvas>
+
+    <div class="cesps-ui">
+      <!-- Top Bar -->
+      <header class="cesps-bar">
+        <button type="button" onclick="cespsSwitchWindow('home')" class="flex items-center gap-2.5 text-left bg-transparent border-0 p-0">
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" aria-hidden="true">
+            <g fill="color-mix(in srgb, #6d8f2a calc((1 - var(--k)) * 100%), #d8ee8e)">
+              <path id="cesps-ray" d="M18.3 3.5h3.4l.9 8.4h-5.2Z"></path>
+              <use href="#cesps-ray" transform="rotate(30 20 20)"></use>
+              <use href="#cesps-ray" transform="rotate(60 20 20)"></use>
+              <use href="#cesps-ray" transform="rotate(90 20 20)"></use>
+              <use href="#cesps-ray" transform="rotate(120 20 20)"></use>
+              <use href="#cesps-ray" transform="rotate(150 20 20)"></use>
+              <use href="#cesps-ray" transform="rotate(180 20 20)"></use>
+              <use href="#cesps-ray" transform="rotate(210 20 20)"></use>
+              <use href="#cesps-ray" transform="rotate(240 20 20)"></use>
+              <use href="#cesps-ray" transform="rotate(270 20 20)"></use>
+              <use href="#cesps-ray" transform="rotate(300 20 20)"></use>
+              <use href="#cesps-ray" transform="rotate(330 20 20)"></use>
+            </g>
+          </svg>
+          <div>
+            <div class="font-display text-title-lg text-theme-ink leading-tight">Civil Engineering</div>
+            <div class="font-label text-label-sm text-theme-accent">Software Professional Services</div>
+          </div>
+        </button>
+
+        <!-- 4 Jendela Utama Desktop -->
+        <nav aria-label="Navigasi Jendela Utama" class="cesps-nav-links hidden lg:flex items-center gap-2 p-1.5 rounded-full bg-light-outline-variant/20 backdrop-blur-md border border-light-on-primary/20">
+          <button type="button" data-window="home" onclick="cespsSwitchWindow('home')" class="win-tab active px-5 py-2 rounded-full font-label text-label-lg border-0 transition-colors bg-theme-accent">
+            HOME
+          </button>
+          <button type="button" data-window="legalyti" onclick="cespsSwitchWindow('legalyti')" class="win-tab px-5 py-2 rounded-full font-label text-label-lg border-0 bg-transparent text-theme-ink transition-colors hover:bg-light-on-primary/10">
+            LEGALYTI
+          </button>
+          <button type="button" data-window="services" onclick="cespsSwitchWindow('services')" class="win-tab px-5 py-2 rounded-full font-label text-label-lg border-0 bg-transparent text-theme-ink transition-colors hover:bg-light-on-primary/10">
+            SERVICES
+          </button>
+          <button type="button" data-window="contact" onclick="cespsSwitchWindow('contact')" class="win-tab px-5 py-2 rounded-full font-label text-label-lg border-0 bg-transparent text-theme-ink transition-colors hover:bg-light-on-primary/10">
+            CONTACT US
+          </button>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-4">
+          <a href="https://wa.me/6281234567890?text=Halo%20Civil%20Engineering%20Software%20Professional%20Services" target="_blank" rel="noopener noreferrer" class="cesps-nav-links hidden md:inline-block font-label text-label-lg text-theme-ink no-underline hover:underline">
+            Konsultasi WA
+          </a>
+          <button type="button" onclick="cespsSwitchWindow('contact')" class="cesps-hero-cta hidden sm:inline-flex items-center h-11 px-6 rounded-full font-label text-label-lg">
+            Pesan Jasa / Belajar
+          </button>
+          <button id="cesps-mobile-menu-toggle" type="button" aria-label="Buka Menu Navigasi" class="lg:hidden p-2.5 rounded-full border-0 bg-light-on-primary/20 text-theme-ink backdrop-blur-md">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Drawer -->
+      <div id="cesps-mobile-nav-drawer" class="hidden lg:hidden w-full max-w-md px-4 mt-3 z-30 pointer-events-auto">
+        <div class="surface-card rounded-xl p-3 space-y-1.5 shadow-xl">
+          <button type="button" data-window="home" onclick="cespsSwitchWindow('home')" class="win-tab-mobile w-full text-left px-4 py-2.5 rounded-md border-0 font-label text-label-lg bg-theme-accent">1. HOME — Beranda &amp; Skema Layanan</button>
+          <button type="button" data-window="legalyti" onclick="cespsSwitchWindow('legalyti')" class="win-tab-mobile w-full text-left px-4 py-2.5 rounded-md border-0 bg-transparent font-label text-label-lg text-theme-ink">2. LEGALYTI — Dokumen Perizinan &amp; Legalitas</button>
+          <button type="button" data-window="services" onclick="cespsSwitchWindow('services')" class="win-tab-mobile w-full text-left px-4 py-2.5 rounded-md border-0 bg-transparent font-label text-label-lg text-theme-ink">3. SERVICES — Jasa Gambar &amp; Pelatihan</button>
+          <button type="button" data-window="contact" onclick="cespsSwitchWindow('contact')" class="win-tab-mobile w-full text-left px-4 py-2.5 rounded-md border-0 bg-transparent font-label text-label-lg text-theme-ink">4. CONTACT US — Konsultasi &amp; Pemesanan</button>
+        </div>
+      </div>
+
+      <!-- Display Headline -->
+      <h1 class="cesps-hero-h1">
+        <span class="l1 block">Civil Engineering Software</span>
+        <span class="block"><i>Professional</i> <span class="y">Services</span></span>
+      </h1>
+
+      <!-- Bottom Morning / Night Fog Toggle Dock -->
+      <div class="cesps-dock">
+        <div class="cesps-toggle" role="group" aria-label="Mode Tampilan Siang atau Malam">
+          <button id="cesps-bm" type="button" aria-pressed="false">
+            <b>Morning</b>
+            <small>AutoCAD • QGIS • Revit</small>
+          </button>
+          <button id="cesps-bn" type="button" aria-pressed="true">
+            <b>Night</b>
+            <small>Civil 3D • SAP2000 • SketchUp</small>
+          </button>
+        </div>
+        <p class="cesps-cap">
+          Layanan perencanaan, pemodelan BIM, pemetaan geospasial, analisis struktur SNI, dan pelatihan privat 6 aplikasi utama Teknik Sipil. Senin – Sabtu: 08.00 – 20.00 WITA.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT CONTAINER (4 CLICKABLE WINDOWS) ==================== -->
+  <div id="cesps-main-container" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+
+    <!-- ========================================================================= -->
+    <!-- JENDELA 1: HOME                                                           -->
+    <!-- ========================================================================= -->
+    <section id="cesps-window-home" class="window-panel active space-y-12">
+      <!-- 1.1 Welcome & Pengenalan -->
+      <div class="surface-card rounded-xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full pill-theme font-label text-label-sm">
+            SELAMAT DATANG DI PLATFORM REKAYASA SIPIL TERPADU
+          </span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-theme-ink m-0">
+            Solusi Digital Teknik Sipil: Proyek &amp; Bimbingan Teknis
+          </h2>
+          <p class="font-body text-body-lg text-theme-soft m-0">
+            Selamat datang di layanan profesional perencanaan, pemodelan, pemetaan geospasial, dan analisis struktur bidang Teknik Sipil. Kami hadir sebagai mitra solusi digital untuk kontraktor, konsultan perencana, pemilik proyek, maupun mahasiswa melalui penguasaan 6 perangkat lunak utama: <strong class="text-theme-ink">AutoCAD, QGIS, Revit, Civil 3D, SAP2000, dan SketchUp</strong>.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-md pill-theme font-label text-label-sm">AutoCAD</span>
+            <span class="px-3.5 py-1.5 rounded-md pill-theme font-label text-label-sm">QGIS</span>
+            <span class="px-3.5 py-1.5 rounded-md pill-theme font-label text-label-sm">Revit</span>
+            <span class="px-3.5 py-1.5 rounded-md pill-theme font-label text-label-sm">Civil 3D</span>
+            <span class="px-3.5 py-1.5 rounded-md pill-theme font-label text-label-sm">SAP2000</span>
+            <span class="px-3.5 py-1.5 rounded-md pill-theme font-label text-label-sm">SketchUp</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" onclick="cespsSwitchWindow('services')" class="inline-flex items-center gap-2 h-11 px-6 rounded-full border-0 bg-theme-accent font-label text-label-lg transition-transform hover:-translate-y-0.5">
+              <span>Lihat Layanan &amp; Pelatihan</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+            <button type="button" onclick="cespsSwitchWindow('legalyti')" class="inline-flex items-center h-11 px-6 rounded-full surface-soft-box text-theme-ink font-label text-label-lg transition-transform hover:-translate-y-0.5">
+              <span>Cek Dokumen Legality</span>
+            </button>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="surface-soft-box rounded-xl p-3 space-y-3">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://placehold.co/900x600/131B2E/D8EE8E?text=Proyek+Konstruksi+Sipil';" alt="Lokasi Proyek Konstruksi Bangunan dan Infrastruktur Sipil" class="w-full h-64 sm:h-72 object-cover rounded-lg block" />
+            <div class="px-2 pb-1 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-theme-accent">Integrasi Lapangan &amp; Rekayasa Digital</span>
+                <span class="px-2.5 py-0.5 rounded-md pill-theme font-label text-label-sm">SNI Standard</span>
+              </div>
+              <p class="font-body text-body-md text-theme-soft m-0">Dari data survei lokasi konstruksi hingga gambar kerja DED, model BIM, struktur, dan visualisasi 3D.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 Permasalahan Umum dalam Menggambar Teknik & Solusinya -->
+      <div class="surface-card rounded-xl p-6 sm:p-10 space-y-6">
+        <div class="max-w-3xl space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full pill-theme font-label text-label-sm">Analisis Tantangan Lapangan</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-theme-ink m-0">
+            Permasalahan Umum dalam Menggambar Teknik &amp; Solusi Kami
+          </h2>
+          <p class="font-body text-body-md text-theme-soft m-0">
+            Banyak proyek konstruksi maupun tugas perencanaan mengalami keterlambatan karena kendala teknis dalam penyusunan dokumen gambar dan analisis rekayasa.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="surface-soft-box rounded-lg p-5 space-y-2">
+            <span class="font-label text-label-sm text-theme-accent">01 • KOORDINASI BIM</span>
+            <h3 class="font-title text-title-md text-theme-ink m-0">Gambar Tidak Presisi &amp; Bentrok Antar Disiplin</h3>
+            <p class="font-body text-body-md text-theme-soft m-0">Perbedaan ukuran antara denah arsitektur, struktur, dan MEP sering memicu pembongkaran. Kami mengatasinya via <strong class="text-theme-ink">Revit</strong> dan standar layer <strong class="text-theme-ink">AutoCAD</strong>.</p>
+          </article>
+          <article class="surface-soft-box rounded-lg p-5 space-y-2">
+            <span class="font-label text-label-sm text-theme-accent">02 • TOPOGRAFI &amp; GIS</span>
+            <h3 class="font-title text-title-md text-theme-ink m-0">Kesalahan Evaluasi Kontur &amp; Volume Galian</h3>
+            <p class="font-body text-body-md text-theme-soft m-0">Perhitungan cut &amp; fill manual rawan meleset pada proyek jalan atau pematangan lahan. Kami mengolah survei via <strong class="text-theme-ink">Civil 3D</strong> dan pemetaan <strong class="text-theme-ink">QGIS</strong>.</p>
+          </article>
+          <article class="surface-soft-box rounded-lg p-5 space-y-2">
+            <span class="font-label text-label-sm text-theme-accent">03 • ANALISIS STRUKTUR</span>
+            <h3 class="font-title text-title-md text-theme-ink m-0">Dimensi Struktur Boros atau Kurang Aman</h3>
+            <p class="font-body text-body-md text-theme-soft m-0">Tanpa simulasi pembebanan gempa dan angin yang tepat, struktur berisiko tidak memenuhi standar SNI. Kami melakukan analisis terukur via <strong class="text-theme-ink">SAP2000</strong>.</p>
+          </article>
+          <article class="surface-soft-box rounded-lg p-5 space-y-2">
+            <span class="font-label text-label-sm text-theme-accent">04 • VISUALISASI &amp; SKILL</span>
+            <h3 class="font-title text-title-md text-theme-ink m-0">Klien Sulit Memahami 2D &amp; Keterbatasan Skill</h3>
+            <p class="font-body text-body-md text-theme-soft m-0">Kami menghadirkan visualisasi 3D <strong class="text-theme-ink">SketchUp</strong> sekaligus membuka kelas pendampingan agar tim Anda mahir mengoperasikan software.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 1.3 Ringkasan Jasa Layanan 6 Software -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <span class="inline-block px-3 py-1 rounded-full pill-theme font-label text-label-sm">6 Kompetensi Perangkat Lunak</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-theme-ink m-0">Jasa Layanan Aplikasi Teknik Sipil</h2>
+          </div>
+          <button type="button" onclick="cespsSwitchWindow('services')" class="font-label text-label-lg text-theme-accent bg-transparent border-0 p-0 hover:underline inline-flex items-center gap-1">
+            <span>Eksplorasi Semua Paket Jasa &amp; Pelatihan</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+        <div id="cesps-home-software-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- 1.4 Skema Rangkaian Kegiatan -->
+      <div class="surface-card rounded-xl p-6 sm:p-10 space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full pill-theme font-label text-label-sm">Alur Kerja Terstruktur</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-theme-ink m-0">Skema Rangkaian Kegiatan</h2>
+          <p class="font-body text-body-md text-theme-soft m-0">Tahapan sistematis dari konsultasi awal hingga penyerahan file akhir atau sesi pelatihan aplikasi.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="surface-soft-box rounded-lg p-5 flex flex-col justify-between gap-3">
+            <div class="w-9 h-9 rounded-full bg-theme-accent font-label text-label-lg flex items-center justify-center">1</div>
+            <div>
+              <h3 class="font-label text-label-lg text-theme-ink m-0">Konsultasi &amp; Identifikasi</h3>
+              <p class="font-body text-body-md text-theme-soft mt-1 mb-0">Diskusi ruang lingkup proyek, data lapangan, atau kebutuhan materi pelatihan software.</p>
+            </div>
+            <span class="font-label text-label-sm text-theme-accent">Tahap Awal &rarr;</span>
+          </div>
+          <div class="surface-soft-box rounded-lg p-5 flex flex-col justify-between gap-3">
+            <div class="w-9 h-9 rounded-full bg-theme-accent font-label text-label-lg flex items-center justify-center">2</div>
+            <div>
+              <h3 class="font-label text-label-lg text-theme-ink m-0">Pengumpulan Data &amp; RAB</h3>
+              <p class="font-body text-body-md text-theme-soft mt-1 mb-0">Penerimaan sketsa, koordinat survei, TOR, serta kesepakatan estimasi biaya dan jadwal.</p>
+            </div>
+            <span class="font-label text-label-sm text-theme-accent">Persiapan &rarr;</span>
+          </div>
+          <div class="surface-soft-box rounded-lg p-5 flex flex-col justify-between gap-3">
+            <div class="w-9 h-9 rounded-full bg-theme-accent font-label text-label-lg flex items-center justify-center">3</div>
+            <div>
+              <h3 class="font-label text-label-sm font-semibold text-theme-ink m-0">Eksekusi Teknis / Bimbingan</h3>
+              <p class="font-body text-body-md text-theme-soft mt-1 mb-0">Proses drafting, pemodelan BIM/struktur, pemetaan GIS, atau sesi praktik belajar aplikasi.</p>
+            </div>
+            <span class="font-label text-label-sm text-theme-accent">Proses Inti &rarr;</span>
+          </div>
+          <div class="surface-soft-box rounded-lg p-5 flex flex-col justify-between gap-3">
+            <div class="w-9 h-9 rounded-full bg-theme-accent font-label text-label-lg flex items-center justify-center">4</div>
+            <div>
+              <h3 class="font-label text-label-lg text-theme-ink m-0">Quality Control &amp; Revisi</h3>
+              <p class="font-body text-body-md text-theme-soft mt-1 mb-0">Pengecekan presisi dimensi, standar SNI, asistensi progres, dan penyesuaian revisi klien.</p>
+            </div>
+            <span class="font-label text-label-sm text-theme-accent">Verifikasi &rarr;</span>
+          </div>
+          <div class="surface-soft-box rounded-lg p-5 flex flex-col justify-between gap-3">
+            <div class="w-9 h-9 rounded-full bg-theme-accent font-label text-label-lg flex items-center justify-center">5</div>
+            <div>
+              <h3 class="font-label text-label-lg text-theme-ink m-0">Penyerahan Output Final</h3>
+              <p class="font-body text-body-md text-theme-soft mt-1 mb-0">Serah terima file master (DWG, RVT, SHP, SDB, SKP, PDF) serta sertifikat/modul pelatihan.</p>
+            </div>
+            <span class="font-label text-label-sm text-theme-accent">&#10003; Selesai</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.5 Galeri Foto Lokasi Konstruksi -->
+      <div class="space-y-6">
+        <div class="space-y-1">
+          <span class="inline-block px-3 py-1 rounded-full pill-theme font-label text-label-sm">Dokumentasi Lapangan</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-theme-ink m-0">Aktivitas &amp; Lokasi Konstruksi</h2>
+          <p class="font-body text-body-md text-theme-soft m-0">Penerapan hasil pemodelan perangkat lunak teknik sipil pada berbagai proyek konstruksi lapangan.</p>
+        </div>
+        <div id="cesps-construction-gallery-home" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- JENDELA 2: LEGALYTI                                                       -->
+    <!-- ========================================================================= -->
+    <section id="cesps-window-legalyti" class="window-panel space-y-8">
+      <div class="surface-card rounded-xl p-6 sm:p-10 space-y-6">
+        <div class="max-w-2xl space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full pill-theme font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+            <span>DOKUMEN LEGALITAS USAHA</span>
+          </span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-theme-ink m-0">
+            LEGALYTI — Daftar Perijinan &amp; Legalitas Pendukung
+          </h2>
+          <p class="font-body text-body-md text-theme-soft m-0">
+            Berikut adalah daftar garis besar kelengkapan dokumen perizinan usaha dan legalitas pendukung <strong class="text-theme-ink">Civil Engineering Software Professional Services</strong> sebagai jaminan profesionalitas kerja sama.
+          </p>
+        </div>
+        <div id="cesps-legality-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-2"></div>
+        <div class="surface-soft-box rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p class="font-body text-body-md text-theme-soft m-0">
+            Dokumen legalitas lengkap dapat dilampirkan saat pengajuan penawaran resmi atau kebutuhan administrasi proyek.
+          </p>
+          <button type="button" onclick="cespsSwitchWindow('contact')" class="shrink-0 h-10 px-5 rounded-full border-0 bg-theme-accent font-label text-label-lg">
+            Hubungi Admin
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- JENDELA 3: SERVICES                                                       -->
+    <!-- ========================================================================= -->
+    <section id="cesps-window-services" class="window-panel space-y-12">
+      <div class="surface-card rounded-xl p-6 sm:p-10 space-y-6">
+        <div class="max-w-3xl space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full pill-theme font-label text-label-sm">Katalog Layanan &amp; Bimbingan Teknis</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-theme-ink m-0">
+            SERVICES — Jasa Gambar Teknik &amp; Pelatihan Aplikasi Sipil
+          </h2>
+          <p class="font-body text-body-md text-theme-soft m-0">
+            Kami melayani pengerjaan proyek gambar teknik &amp; analisis rekayasa profesional sekaligus menyediakan <strong class="text-theme-ink">jasa pendampingan dan pelatihan (privat/kelompok)</strong> untuk menguasai 6 software teknik sipil dari nol hingga siap kerja.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2" role="tablist" aria-label="Filter Perangkat Lunak">
+          <button type="button" data-srv-filter="all" onclick="cespsFilterServices('all')" class="srv-tab px-4 py-2 rounded-full border-0 font-label text-label-lg bg-theme-accent transition-colors">Semua Software (6)</button>
+          <button type="button" data-srv-filter="AutoCAD" onclick="cespsFilterServices('AutoCAD')" class="srv-tab px-4 py-2 rounded-full font-label text-label-lg surface-soft-box text-theme-ink transition-colors">AutoCAD</button>
+          <button type="button" data-srv-filter="QGIS" onclick="cespsFilterServices('QGIS')" class="srv-tab px-4 py-2 rounded-full font-label text-label-lg surface-soft-box text-theme-ink transition-colors">QGIS</button>
+          <button type="button" data-srv-filter="Revit" onclick="cespsFilterServices('Revit')" class="srv-tab px-4 py-2 rounded-full font-label text-label-lg surface-soft-box text-theme-ink transition-colors">Revit</button>
+          <button type="button" data-srv-filter="Civil 3D" onclick="cespsFilterServices('Civil 3D')" class="srv-tab px-4 py-2 rounded-full font-label text-label-lg surface-soft-box text-theme-ink transition-colors">Civil 3D</button>
+          <button type="button" data-srv-filter="SAP2000" onclick="cespsFilterServices('SAP2000')" class="srv-tab px-4 py-2 rounded-full font-label text-label-lg surface-soft-box text-theme-ink transition-colors">SAP2000</button>
+          <button type="button" data-srv-filter="SketchUp" onclick="cespsFilterServices('SketchUp')" class="srv-tab px-4 py-2 rounded-full font-label text-label-lg surface-soft-box text-theme-ink transition-colors">SketchUp</button>
+        </div>
+        <div id="cesps-services-detail-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2"></div>
+      </div>
+
+      <!-- Program Bimbingan & Kursus Praktis -->
+      <div class="surface-card rounded-xl p-6 sm:p-10 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="max-w-3xl space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full pill-theme font-label text-label-sm">Program Bimbingan &amp; Kursus Praktis</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-theme-ink m-0">
+              Jasa Membantu &amp; Mengajarkan Penggunaan Aplikasi Teknik Sipil
+            </h2>
+            <p class="font-body text-body-md text-theme-soft m-0">
+              Kesulitan mengerjakan tugas besar, skripsi/tugas akhir, atau ingin meningkatkan skill tim kantor dalam mengoperasikan <strong class="text-theme-ink">AutoCAD, QGIS, Revit, Civil 3D, SAP2000, dan SketchUp</strong>? Kami membuka layanan pendampingan step-by-step berbasis studi kasus proyek nyata.
+            </p>
+          </div>
+          <button type="button" onclick="cespsOpenTrainingOrder('Paket Bimbingan Privat')" class="shrink-0 h-11 px-6 rounded-full border-0 bg-theme-accent font-label text-label-lg">
+            Daftar Kelas / Konsultasi Belajar
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="surface-soft-box rounded-xl p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-md pill-theme font-label text-label-sm">Opsi 1 • Mahasiswa &amp; Pemula</span>
+              <h3 class="font-title text-title-lg text-theme-ink m-0">Privat 1-on-1 &amp; Bimbingan Tugas Akhir</h3>
+              <p class="font-body text-body-md text-theme-soft m-0">Belajar dari pengenalan antarmuka, pengaturan standar satuan, hingga praktik membuat gambar kerja, peta GIS, atau model struktur tugas akhir/skripsi Anda.</p>
+              <ul class="font-body text-body-md text-theme-soft space-y-1.5 pt-2">
+                <li>&#10003; Jadwal fleksibel (Online via Zoom/Meet atau Tatap Muka)</li>
+                <li>&#10003; Rekaman sesi belajar &amp; modul latihan praktik</li>
+                <li>&#10003; Mulai Rp 60.000 / sesi (90 menit)</li>
+              </ul>
+            </div>
+            <button type="button" onclick="cespsOpenTrainingOrder('Privat 1-on-1 & Bimbingan Tugas Akhir')" class="w-full h-10 px-4 rounded-full pill-theme font-label text-label-lg">
+              Pilih Bimbingan Privat
+            </button>
+          </article>
+
+          <article class="surface-soft-box rounded-xl p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-md bg-theme-accent font-label text-label-sm">Opsi 2 • Paling Diminati</span>
+              <h3 class="font-title text-title-lg text-theme-ink m-0">Pendampingan Proyek Nyata (Project Coaching)</h3>
+              <p class="font-body text-body-md text-theme-soft m-0">Anda membawa data proyek sendiri (sketsa rumah, data koordinat survei jalan, atau denah struktur), lalu kami bimbing pengerjaannya tahap demi tahap sampai selesai.</p>
+              <ul class="font-body text-body-md text-theme-soft space-y-1.5 pt-2">
+                <li>&#10003; Langsung menghasilkan output proyek siap pakai</li>
+                <li>&#10003; Troubleshooting error pemodelan &amp; struktur</li>
+                <li>&#10003; Paket 4x Pertemuan Intensif: Rp 220.000</li>
+              </ul>
+            </div>
+            <button type="button" onclick="cespsOpenTrainingOrder('Pendampingan Proyek Nyata (Project Coaching)')" class="w-full h-10 px-4 rounded-full border-0 bg-theme-accent font-label text-label-lg">
+              Pilih Project Coaching
+            </button>
+          </article>
+
+          <article class="surface-soft-box rounded-xl p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-md pill-theme font-label text-label-sm">Opsi 3 • Tim Kontraktor / Konsultan</span>
+              <h3 class="font-title text-title-lg text-theme-ink m-0">In-House Training Tim Engineering</h3>
+              <p class="font-body text-body-md text-theme-soft m-0">Pelatihan terstruktur untuk staf drafter, estimator, dan engineer perusahaan agar menguasai alur kerja kolaboratif AutoCAD, Revit BIM, Civil 3D, hingga SAP2000.</p>
+              <ul class="font-body text-body-md text-theme-soft space-y-1.5 pt-2">
+                <li>&#10003; Silabus disesuaikan dengan bidang proyek perusahaan</li>
+                <li>&#10003; Template standar layer &amp; kop gambar perusahaan</li>
+                <li>&#10003; Sertifikat penyelesaian pelatihan</li>
+              </ul>
+            </div>
+            <button type="button" onclick="cespsOpenTrainingOrder('In-House Training Tim Engineering')" class="w-full h-10 px-4 rounded-full pill-theme font-label text-label-lg">
+              Ajukan In-House Training
+            </button>
+          </article>
+        </div>
+      </div>
+
+      <!-- Dokumentasi Lapangan di Services -->
+      <div class="surface-card rounded-xl p-6 sm:p-10 space-y-6">
+        <div class="space-y-1">
+          <span class="inline-block px-3 py-1 rounded-full pill-theme font-label text-label-sm">Aplikasi Nyata di Lapangan</span>
+          <h2 class="font-headline text-headline-md text-theme-ink m-0">Dokumentasi Pekerjaan Konstruksi &amp; Pemetaan Lapangan</h2>
+        </div>
+        <div id="cesps-construction-gallery-services" class="grid grid-cols-1 sm:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- JENDELA 4: CONTACT US                                                     -->
+    <!-- ========================================================================= -->
+    <section id="cesps-window-contact" class="window-panel space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="surface-card rounded-xl p-6 sm:p-8 space-y-5">
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full pill-theme font-label text-label-sm">Hubungi Tim Kami</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-theme-ink m-0">CONTACT US</h2>
+              <p class="font-body text-body-md text-theme-soft m-0">
+                Konsultasikan kebutuhan jasa gambar teknik, pemodelan struktur/BIM, pemetaan GIS, maupun jadwal pelatihan aplikasi teknik sipil Anda bersama tim kami.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <div class="surface-soft-box rounded-lg p-4 flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-md bg-theme-accent flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+                </div>
+                <div>
+                  <div class="font-label text-label-sm text-theme-soft">WHATSAPP &amp; TELEPON KONSULTASI</div>
+                  <a href="https://wa.me/6281234567890?text=Halo%20Civil%20Engineering%20Software%20Professional%20Services,%20saya%20ingin%20konsultasi." target="_blank" rel="noopener noreferrer" class="font-title text-title-md text-theme-accent no-underline hover:underline">
+                    +62 812-3456-7890
+                  </a>
+                  <div class="font-body text-body-md text-theme-soft">Fast Response via WhatsApp</div>
+                </div>
+              </div>
+              <div class="surface-soft-box rounded-lg p-4 flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-md bg-theme-accent flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+                </div>
+                <div>
+                  <div class="font-label text-label-sm text-theme-soft">EMAIL RESMI &amp; PENGIRIMAN DATA</div>
+                  <div class="font-title text-title-md text-theme-ink">2511102443096@umkt.ac.id</div>
+                  <div class="font-body text-body-md text-theme-soft">Menerima lampiran DWG, RVT, SHP, SDB, SKP, PDF</div>
+                </div>
+              </div>
+              <div class="surface-soft-box rounded-lg p-4 flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-md bg-theme-accent flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+                </div>
+                <div>
+                  <div class="font-label text-label-sm text-theme-soft">STUDIO TEKNIK &amp; RUANG PELATIHAN</div>
+                  <div class="font-title text-title-md text-theme-ink">Universitas Muhammadiyah Kalimantan Timur</div>
+                  <div class="font-body text-body-md text-theme-soft">Layanan Online Seluruh Indonesia &amp; Tatap Muka</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-xl p-4 space-y-3">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/800x450/131B2E/D8EE8E?text=Pendampingan+Lapangan';" alt="Tim Teknik Sipil di Lokasi Proyek Konstruksi" class="w-full h-44 object-cover rounded-lg block" />
+            <div class="px-2 pb-1 flex items-center justify-between">
+              <span class="font-title text-title-md text-theme-ink">Pendampingan Lapangan &amp; Studio</span>
+              <span class="font-label text-label-sm text-theme-accent">Online &amp; Onsite</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="surface-card rounded-xl p-6 sm:p-10 space-y-6">
+            <div class="space-y-1">
+              <h2 class="font-headline text-headline-md text-theme-ink m-0">Formulir Konsultasi Proyek &amp; Bimbingan Software</h2>
+              <p class="font-body text-body-md text-theme-soft m-0">Pilih jenis layanan (Jasa Pengerjaan Proyek atau Jasa Mengajarkan Aplikasi) dan lampirkan berkas pendukung jika ada.</p>
+            </div>
+            <form id="cesps-contact-service-form" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-theme-ink">Nama Klien / Instansi *</span>
+                  <input type="text" id="cesps-c-name" required placeholder="Masukkan nama Anda atau nama instansi" class="w-full rounded-md surface-soft-box px-4 py-2.5 text-body-md text-theme-ink" />
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-theme-ink">Nomor WhatsApp Aktif *</span>
+                  <input type="tel" id="cesps-c-wa" required placeholder="Contoh: 0812xxxxxxxx" class="w-full rounded-md surface-soft-box px-4 py-2.5 text-body-md text-theme-ink" />
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-theme-ink">Jenis Kebutuhan Layanan *</span>
+                  <select id="cesps-c-mode" class="w-full rounded-md surface-soft-box px-4 py-2.5 text-body-md text-theme-ink">
+                    <option value="Jasa Gambar Teknik / Pemodelan Proyek">Jasa Gambar Teknik / Pemodelan Proyek</option>
+                    <option value="Jasa Belajar & Bimbingan Aplikasi (Privat/Kursus)">Jasa Belajar &amp; Bimbingan Aplikasi (Privat/Kursus)</option>
+                    <option value="Paket Gabungan (Pengerjaan + Penjelasan Teknis)">Paket Gabungan (Pengerjaan + Penjelasan Teknis)</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-theme-ink">Aplikasi Utama yang Dipilih *</span>
+                  <select id="cesps-c-software" class="w-full rounded-md surface-soft-box px-4 py-2.5 text-body-md text-theme-ink">
+                    <option value="AutoCAD (2D Drafting & DED)">AutoCAD (2D Drafting &amp; DED)</option>
+                    <option value="QGIS (Pemetaan & Analisis Spasial)">QGIS (Pemetaan &amp; Analisis Spasial)</option>
+                    <option value="Revit (BIM Modeling & BOQ)">Revit (BIM Modeling &amp; BOQ)</option>
+                    <option value="Civil 3D (Geometrik Jalan & Cut-Fill)">Civil 3D (Geometrik Jalan &amp; Cut-Fill)</option>
+                    <option value="SAP2000 (Analisis & Desain Struktur)">SAP2000 (Analisis &amp; Desain Struktur)</option>
+                    <option value="SketchUp (3D Visualisasi Konstruksi)">SketchUp (3D Visualisasi Konstruksi)</option>
+                    <option value="Multi-Software (Kombinasi Beberapa Aplikasi)">Multi-Software (Kombinasi Beberapa Aplikasi)</option>
+                  </select>
+                </label>
+              </div>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-theme-ink">Detail Proyek atau Materi yang Ingin Dipelajari *</span>
+                <textarea id="cesps-c-detail" rows="4" required placeholder="Jelaskan detail pekerjaan gambar teknik Anda, target jadwal, atau materi software yang ingin dipelajari..." class="w-full rounded-md surface-soft-box px-4 py-2.5 text-body-md text-theme-ink"></textarea>
+              </label>
+              <div class="space-y-2">
+                <span class="block font-label text-label-lg text-theme-ink">Lampirkan Sketsa / Data Awal (Opsional)</span>
+                <label for="cesps-c-file" class="flex flex-col items-center justify-center p-4 border-2 border-dashed rounded-lg surface-soft-box cursor-pointer">
+                  <span class="font-label text-label-lg text-theme-accent">Klik untuk unggah berkas (.PDF, .JPG, .PNG, .DWG, .SHP, .ZIP)</span>
+                  <input id="cesps-c-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.dwg,.shp,.zip" class="hidden" onchange="cespsOnContactFileChange(this)" />
+                </label>
+                <div id="cesps-c-file-info" class="hidden px-4 py-2 rounded-md pill-theme font-label text-label-sm flex items-center justify-between">
+                  <span id="cesps-c-file-name"></span>
+                  <button type="button" onclick="cespsClearContactFile()" class="underline ml-2 bg-transparent border-0 text-inherit">Hapus</button>
+                </div>
+              </div>
+              <div id="cesps-c-status-msg" class="hidden rounded-lg p-4 font-body text-body-md"></div>
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button type="submit" class="flex-1 h-11 px-6 rounded-full border-0 bg-theme-accent font-label text-label-lg">
+                  Kirim Permintaan Layanan
+                </button>
+                <button type="button" onclick="cespsForwardContactToWhatsApp()" class="h-11 px-6 rounded-full surface-soft-box text-theme-ink font-label text-label-lg">
+                  Langsung Chat WhatsApp
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="surface-card border-t mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="space-y-2">
+          <div class="font-title text-title-md text-theme-ink">Civil Engineering Software Professional Services</div>
+          <p class="font-body text-body-md text-theme-soft m-0">Solusi profesional jasa gambar teknik, pemodelan BIM &amp; struktur, pemetaan spasial GIS, serta pelatihan aplikasi AutoCAD, QGIS, Revit, Civil 3D, SAP2000, dan SketchUp.</p>
+        </div>
+        <div class="space-y-2">
+          <div class="font-title text-title-md text-theme-ink">Navigasi Jendela</div>
+          <div class="grid grid-cols-2 gap-2 font-label text-label-lg text-theme-soft">
+            <button type="button" onclick="cespsSwitchWindow('home')" class="text-left bg-transparent border-0 p-0 text-inherit hover:underline">1. HOME</button>
+            <button type="button" onclick="cespsSwitchWindow('services')" class="text-left bg-transparent border-0 p-0 text-inherit hover:underline">3. SERVICES</button>
+            <button type="button" onclick="cespsSwitchWindow('legalyti')" class="text-left bg-transparent border-0 p-0 text-inherit hover:underline">2. LEGALYTI</button>
+            <button type="button" onclick="cespsSwitchWindow('contact')" class="text-left bg-transparent border-0 p-0 text-inherit hover:underline">4. CONTACT US</button>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="font-title text-title-md text-theme-ink">Perangkat Lunak Utama</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md pill-theme font-label text-label-sm">AutoCAD</span>
+            <span class="px-2.5 py-1 rounded-md pill-theme font-label text-label-sm">QGIS</span>
+            <span class="px-2.5 py-1 rounded-md pill-theme font-label text-label-sm">Revit</span>
+            <span class="px-2.5 py-1 rounded-md pill-theme font-label text-label-sm">Civil 3D</span>
+            <span class="px-2.5 py-1 rounded-md pill-theme font-label text-label-sm">SAP2000</span>
+            <span class="px-2.5 py-1 rounded-md pill-theme font-label text-label-sm">SketchUp</span>
+          </div>
+        </div>
+      </div>
+      <div class="pt-4 border-t border-light-outline-variant/30 flex flex-col sm:flex-row items-center justify-between font-label text-label-sm text-theme-soft gap-2">
+        <span>&copy; 2026 Civil Engineering Software Professional Services. All Rights Reserved.</span>
+        <span class="text-theme-accent">Precision Engineering &bull; Trusted Legal Compliance</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a href="https://wa.me/6281234567890?text=Halo%20Civil%20Engineering%20Software%20Professional%20Services,%20saya%20ingin%20bertanya%20tentang%20jasa%20/%20pelatihan." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-theme-accent no-underline shadow-lg transition-transform hover:scale-105">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+    <span class="font-label text-label-lg hidden sm:inline">Konsultasi WA</span>
+  </a>
+
+  <!-- ==================== MODAL PRATINJAU FOTO KONSTRUKSI ==================== -->
+  <div id="cesps-universal-modal" class="fixed inset-0 z-50 hidden bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 surface-soft-box flex items-center justify-between">
+        <span id="cesps-modal-badge" class="font-label text-label-sm px-3 py-1 rounded-full pill-theme"></span>
+        <button type="button" onclick="cespsCloseUniversalModal()" aria-label="Tutup Jendela Pratinjau" class="p-2 rounded-md border-0 bg-transparent text-theme-ink">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="cesps-modal-body" class="p-6 sm:p-8 max-h-[80vh] overflow-y-auto"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== WORDPRESS-SAFE JAVASCRIPT ==================== -->
+<script>
+  (function () {
+    const appEl = document.getElementById('cesps-wp-app');
+    if (!appEl) return;
+
+    const rootStyle = appEl.style;
+    const byId = (id) => document.getElementById(id);
+    const calm = false; // Pastikan animasi awan tetap aktif di WordPress
+    const SINK = 240, RISE = 820, DEPTH = 0.27;
+    const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+    const smooth = (a, b, x) => {
+      x = clamp((x - a) / (b - a));
+      return x * x * (3 - 2 * x);
+    };
+    let night = 1, target = 1, from = 1, start = -1e9, queued = null, swapped = true, k = 1, animating = false, clock = 0;
+
+    // 1. WEBGL2 ATMOSPHERIC FOG & MOVING CLOUDS (DENGAN FALLBACK CANVAS 2D)
+    const cv = byId('cesps-fog');
+    const gl = cv ? cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }) : null;
+    const ctx2d = (!gl && cv) ? cv.getContext('2d') : null;
+    let U = {};
+    if (gl) {
+      const vs = `#version 300 es
+      void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`;
+      const fs = `#version 300 es
+      precision highp float;
+      uniform vec2 R;uniform float T,S,K;out vec4 O;
+      float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+        return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      float fbm(vec2 p){float a=.5,s=0.;mat2 m=mat2(1.6,1.2,-1.2,1.6);p=mat2(.8,.6,-.6,.8)*p+5.3;for(int i=0;i<5;i++){s+=a*n(p);p=m*p;a*=.5;}return s;}
+      void main(){
+        vec2 uv=gl_FragCoord.xy/R;uv.y=1.-uv.y;
+        float asp=R.x/R.y;vec2 p=vec2(uv.x*asp,uv.y);
+        float t=T*.22;
+        vec2 w=vec2(fbm(p*1.3+vec2(t*1.1,-t*.35)),fbm(p*1.3+vec2(-t*.7,t*.4)+7.));
+        float d=fbm(p*1.8+w*1.6+vec2(t*1.5,-t*.4+S*.5));
+        float e=fbm(p*.9-w+vec2(t*.9,t*.25)+3.);
+        float skyClouds=smoothstep(.44,.82,d)*smoothstep(.65,.05,uv.y)*.48;
+        float low=smoothstep(.62,1.02,uv.y+(d-.5)*.38);
+        float side=smoothstep(.24,.0,uv.x+(e-.5)*.28)+smoothstep(.76,1.,uv.x+(e-.5)*.28);
+        side*=smoothstep(.2,.65,uv.y)*.24;
+        float wisps=smoothstep(.45,.76,d)*smoothstep(.15,.55,uv.y)*smoothstep(.88,.55,uv.y)*.28;
+        float rest=clamp(skyClouds+low+side+wisps,0.,1.);
+        float front=1.02-S*.68;
+        float rise=smoothstep(front-.02,front+.26,uv.y+(d-.5)*.5);
+        float haze=S*(.32+.48*d);
+        float a=clamp(max(rest,max(rise*.97,haze)),0.,1.);
+        vec3 dayA=vec3(.99,.96,.90),dayB=vec3(.82,.82,.77);
+        vec3 nitA=vec3(.46,.52,.66),nitB=vec3(.17,.22,.34);
+        vec3 c=mix(mix(dayB,dayA,d*1.15),mix(nitB,nitA,d*1.1),K);
+        float porch=exp(-dot((uv-vec2(.72,.74))*vec2(1.7,2.6),(uv-vec2(.72,.74))*vec2(1.7,2.6))*3.2);
+        c=mix(c,vec3(.86,.55,.27),K*porch*.42*(1.-S));
+        O=vec4(c*a,a);
+      }`;
+      const sh = (t, s) => {
+        const o = gl.createShader(t);
+        gl.shaderSource(o, s);
+        gl.compileShader(o);
+        return o;
+      };
+      const pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
+      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(pr);
+      gl.useProgram(pr);
+      for (const u of ['R', 'T', 'S', 'K']) U[u] = gl.getUniformLocation(pr, u);
+    }
+
+    function sizeFog() {
+      if (!cv || !cv.parentElement) return;
+      const rect = cv.parentElement.getBoundingClientRect();
+      const baseW = rect.width || appEl.clientWidth || window.innerWidth || 1200;
+      const baseH = rect.height || 680;
+      const w = Math.max(320, Math.round(Math.min(baseW, 960)));
+      const h = Math.max(240, Math.round(w * baseH / baseW));
+      if (cv.width !== w || cv.height !== h) {
+        cv.width = w;
+        cv.height = h;
+        if (gl) gl.viewport(0, 0, w, h);
+      }
+    }
+    window.addEventListener('resize', sizeFog);
+    sizeFog();
+    setTimeout(sizeFog, 300);
+
+    function showSet(n) {
+      byId('cesps-setM').classList.toggle('is-on', !n);
+      byId('cesps-setN').classList.toggle('is-on', !!n);
+    }
+
+    function beginSwitch(n, now) {
+      target = n;
+      from = k;
+      start = now;
+      swapped = false;
+      animating = true;
+    }
+
+    function pickTime(n) {
+      if (n === target && queued === null) return;
+      byId('cesps-bm').setAttribute('aria-pressed', !n);
+      byId('cesps-bn').setAttribute('aria-pressed', !!n);
+      if (calm) {
+        target = night = n;
+        k = n;
+        showSet(n);
+        return;
+      }
+      if (animating) queued = n;
+      else beginSwitch(n, clock);
+    }
+    byId('cesps-bm').onclick = () => pickTime(0);
+    byId('cesps-bn').onclick = () => pickTime(1);
+
+    function frame(now) {
+      clock = now;
+      const d = now - start;
+      let y = 0, s = 0, dip = 0, k2 = k;
+      if (animating) {
+        if (d < SINK) {
+          const x = d / SINK;
+          y = x * x * (3 - 2 * x) * DEPTH;
+        } else {
+          if (!swapped) {
+            swapped = true;
+            night = target;
+            showSet(target);
+          }
+          const x = clamp((d - SINK) / RISE);
+          y = Math.pow(1 - x, 3.4) * DEPTH;
+        }
+        s = smooth(0, SINK * 0.92, d) * (1 - smooth(SINK + 70, SINK + RISE * 0.92, d));
+        dip = smooth(30, 190, d) * (1 - smooth(330, 720, d));
+        k = from + (target - from) * smooth(120, 520, d);
+        k2 = from + (target - from) * smooth(340, 760, d);
+        if (d >= SINK + RISE) {
+          animating = false;
+          k = k2 = target;
+          y = s = dip = 0;
+          if (queued !== null && queued !== target) {
+            const q = queued;
+            queued = null;
+            beginSwitch(q, now);
+          } else {
+            queued = null;
+          }
+        }
+      }
+      rootStyle.setProperty('--sink', (y * window.innerHeight).toFixed(1) + 'px');
+      rootStyle.setProperty('--k', k.toFixed(3));
+      rootStyle.setProperty('--k2', k2.toFixed(3));
+      rootStyle.setProperty('--dip', dip.toFixed(3));
+      if (gl) {
+        gl.uniform2f(U.R, cv.width, cv.height);
+        gl.uniform1f(U.T, now / 1000);
+        gl.uniform1f(U.S, s);
+        gl.uniform1f(U.K, k);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      } else if (ctx2d && cv.width > 0) {
+        ctx2d.clearRect(0, 0, cv.width, cv.height);
+        const sec = now / 1000;
+        for (let i = 0; i < 6; i++) {
+          const speed = 28 + i * 9;
+          const x = ((sec * speed + i * 210) % (cv.width + 420)) - 210;
+          const y = cv.height * (0.18 + (i % 3) * 0.24) + Math.sin(sec * 0.6 + i) * 10;
+          const r = 130 + (i % 3) * 45;
+          const grad = ctx2d.createRadialGradient(x, y, 10, x, y, r);
+          const alpha = 0.22 + s * 0.25;
+          const col = k > 0.5 ? `155, 175, 215` : `255, 250, 240`;
+          grad.addColorStop(0, `rgba(${col}, ${alpha})`);
+          grad.addColorStop(1, `rgba(${col}, 0)`);
+          ctx2d.fillStyle = grad;
+          ctx2d.beginPath();
+          ctx2d.arc(x, y, r, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
+      }
+    }
+    function loop(t) {
+      frame(t);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    // 2. DATA KONTEN
+    const legalityDocs = [
+      { badge: 'Perizinan Usaha', title: 'Nomor Induk Berusaha (NIB)', desc: 'Izin resmi operasional usaha jasa layanan teknik dan pelatihan perangkat lunak.' },
+      { badge: 'Badan Usaha', title: 'Akta Pendirian & Pengesahan Usaha', desc: 'Dokumen legalitas pendirian badan usaha sebagai dasar sah kontrak kerja sama.' },
+      { badge: 'Perpajakan', title: 'NPWP & Administrasi Pajak Usaha', desc: 'Kelengkapan identitas perpajakan resmi untuk transaksi jasa dan penawaran.' },
+      { badge: 'Domisili', title: 'Surat Keterangan Domisili Usaha', desc: 'Keterangan resmi lokasi studio operasional layanan teknis dan pelatihan.' },
+      { badge: 'Kompetensi Teknis', title: 'Sertifikasi Keahlian & Kompetensi Software', desc: 'Bukti kualifikasi penguasaan aplikasi AutoCAD, QGIS, Revit, Civil 3D, SAP2000, dan SketchUp.' },
+      { badge: 'Keamanan Data', title: 'Dokumen Kerahasiaan Proyek (NDA)', desc: 'Komitmen perlindungan hak cipta dan kerahasiaan data gambar kerja maupun peta klien.' }
+    ];
+
+    const servicesCatalog = [
+      {
+        software: 'AutoCAD',
+        tag: '2D Drafting & Detail Engineering',
+        summary: 'Pembuatan gambar kerja arsitektur, detail penulangan struktur, jaringan drainase, jalan, dan konversi sketsa ke file DWG presisi.',
+        projectServices: [
+          'Gambar Kerja Arsitektur (Denah, Tampak, Potongan, Rencana Atap)',
+          'Detail Struktur Beton & Baja (Pondasi, Kolom, Balok, Pembesian)',
+          'Shop Drawing & As-Built Drawing Proyek Konstruksi',
+          'Digitalisasi Sketsa Tangan / PDF Lama menjadi File DWG Presisi'
+        ],
+        teachingSyllabus: 'Pengaturan unit & layer standar SNI, perintah gambar & modifikasi cepat, dimensi anotatif, hingga layout cetak skala & plot style (CTB).'
+      },
+      {
+        software: 'QGIS',
+        tag: 'Pemetaan Geospasial & Hidrologi',
+        summary: 'Layout peta tematik tata guna lahan, kemiringan lereng (slope), delineasi daerah aliran sungai, dan digitasi shapefile koordinat proyek.',
+        projectServices: [
+          'Peta Tematik Administrasi, Tata Guna Lahan (Land Use) & Lokasi Proyek',
+          'Ekstraksi Garis Kontur & Analisis Kemiringan Lereng (Slope) dari DEM',
+          'Georeferencing Peta Raster/Citra Satelit & Digitasi Shapefile (.SHP)',
+          'Delineasi Daerah Aliran Sungai (DAS) & Pemetaan Jaringan Drainase'
+        ],
+        teachingSyllabus: 'Transformasi sistem koordinat (WGS84 ke UTM), digitasi poligon/polyline, pengolahan raster DEM, simbologi, dan layout kartografi siap cetak.'
+      },
+      {
+        software: 'Revit',
+        tag: 'BIM Modeling & Quantity Take-Off',
+        summary: 'Pemodelan Building Information Modeling untuk gedung bertingkat, deteksi bentrokan elemen (clash detection), dan ekstraksi volume material otomatis.',
+        projectServices: [
+          'Pemodelan 3D BIM Struktur & Arsitektur Gedung Bertingkat',
+          'Ekstraksi Otomatis Volume Pekerjaan (Schedule / BOQ Material)',
+          'Deteksi Bentrokan Elemen Konstruksi (Clash Detection)',
+          'Pembuatan Lembar Kerja Detail Langsung dari Model 3D BIM'
+        ],
+        teachingSyllabus: 'Konsep kerja BIM, pembuatan grid & level, pemodelan kolom-balok-pelat-dinding, penulangan 3D, hingga pembuatan tabel volume otomatis.'
+      },
+      {
+        software: 'Civil 3D',
+        tag: 'Infrastruktur Jalan & Kontur Surface',
+        summary: 'Pengolahan titik koordinat survei lapangan, alinyemen horizontal-vertikal jalan, cross section, koridor, serta laporan volume galian-timbunan.',
+        projectServices: [
+          'Pengolahan Data Koordinat Survei Lapangan (Total Station / GPS)',
+          'Pembuatan Kontur Eksisting (TIN Surface) & Analisis Elevasi',
+          'Desain Alinyemen Horizontal, Profil Memanjang & Potongan Melintang Jalan',
+          'Perhitungan Volume Galian & Timbunan (Cut & Fill) Koridor Proyek'
+        ],
+        teachingSyllabus: 'Impor point cloud/CSV survei, pembuatan surface kontur, desain trase jalan, assembly koridor, cross section, dan laporan volume galian-timbunan.'
+      },
+      {
+        software: 'SAP2000',
+        tag: 'Analisis & Desain Struktur',
+        summary: 'Pemodelan struktur beton bertulang, rangka baja, jembatan, analisis gempa SNI, cek rasio tegangan, dan laporan perhitungan struktur.',
+        projectServices: [
+          'Pemodelan 3D Struktur Gedung Beton Bertulang & Rangka Baja',
+          'Analisis Pembebanan Mati, Hidup, Angin, dan Gempa (SNI 1726)',
+          'Desain Penulangan Elemen Struktur & Kontrol Rasio Tegangan Baja',
+          'Penyusunan Laporan Perhitungan Struktur Lengkap untuk IMB/PBG'
+        ],
+        teachingSyllabus: 'Definisi material & profil penampang, pemodelan portal 2D/3D, input kombinasi beban SNI, pembacaan diagram momen/geser, dan desain penampang.'
+      },
+      {
+        software: 'SketchUp',
+        tag: 'Visualisasi 3D & Metode Konstruksi',
+        summary: 'Pemodelan 3D eksterior, interior, siteplan kawasan, serta simulasi visual tahapan metode pelaksanaan konstruksi agar mudah dipahami klien.',
+        projectServices: [
+          'Pemodelan 3D Eksterior & Interior Bangunan Gedung / Rumah',
+          'Visualisasi 3D Siteplan Kawasan & Infrastruktur Sipil',
+          'Simulasi Tahapan Metode Pelaksanaan Konstruksi di Lapangan',
+          'Rendering Fotorealistik untuk Presentasi Klien & Proposal Tender'
+        ],
+        teachingSyllabus: 'Pemodelan 3D presisi berbasis ukuran, manajemen group & component, penerapan material tekstur, pencahayaan, dan ekspor gambar presentasi.'
+      }
+    ];
+
+    const constructionPhotos = [
+      {
+        title: 'Konstruksi Struktur Gedung Bertingkat',
+        softwareUsed: 'AutoCAD, Revit & SAP2000',
+        location: 'Proyek Gedung Komersial',
+        img: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/131B2E/D8EE8E?text=Konstruksi+Gedung',
+        desc: 'Penerapan gambar kerja penulangan struktur dan koordinasi model BIM pada pekerjaan pengecoran kolom dan pelat lantai di lokasi konstruksi.'
+      },
+      {
+        title: 'Pekerjaan Infrastruktur Jalan & Jembatan',
+        softwareUsed: 'Civil 3D & QGIS',
+        location: 'Koridor Jalan Akses Kawasan',
+        img: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/131B2E/D8EE8E?text=Infrastruktur+Jalan',
+        desc: 'Desain geometrik trase jalan, profil memanjang, dan perhitungan volume cut & fill berdasarkan data survei topografi lapangan.'
+      },
+      {
+        title: 'Survei Pengukuran & Pemetaan Lapangan',
+        softwareUsed: 'QGIS & Civil 3D',
+        location: 'Area Pengembangan Lahan & Drainase',
+        img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/131B2E/D8EE8E?text=Survei+Lapangan',
+        desc: 'Pengambilan titik koordinat kontrol (BM) untuk pemetaan kontur elevasi, analisis aliran drainase, dan tata guna lahan.'
+      },
+      {
+        title: 'Pengawasan & Asistensi Shop Drawing Lapangan',
+        softwareUsed: 'AutoCAD & SketchUp',
+        location: 'Lokasi Proyek Konstruksi Sipil',
+        img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/131B2E/D8EE8E?text=Shop+Drawing+Lapangan',
+        desc: 'Sinkronisasi visualisasi 3D metode pelaksanaan dan detail gambar kerja 2D bersama tim pelaksana konstruksi.'
+      }
+    ];
+
+    // 3. FUNGSI INTERAKTIF GLOBAL UNTUK EVENT ONCLICK HTML
+    window.cespsSwitchWindow = function (windowName) {
+      appEl.querySelectorAll('.window-panel').forEach((p) => p.classList.remove('active'));
+      const targetPanel = byId(`cesps-window-${windowName}`);
+      if (targetPanel) targetPanel.classList.add('active');
+
+      appEl.querySelectorAll('.win-tab').forEach((btn) => {
+        if (btn.dataset.window === windowName) {
+          btn.classList.add('active', 'bg-theme-accent');
+          btn.classList.remove('text-theme-ink');
+        } else {
+          btn.classList.remove('active', 'bg-theme-accent');
+          btn.classList.add('text-theme-ink');
+        }
+      });
+
+      appEl.querySelectorAll('.win-tab-mobile').forEach((btn) => {
+        if (btn.dataset.window === windowName) {
+          btn.classList.add('bg-theme-accent');
+          btn.classList.remove('text-theme-ink');
+        } else {
+          btn.classList.remove('bg-theme-accent');
+          btn.classList.add('text-theme-ink');
+        }
+      });
+
+      byId('cesps-mobile-nav-drawer').classList.add('hidden');
+      const mainEl = byId('cesps-main-container');
+      if (mainEl && window.scrollY > 200) {
+        mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    function renderHomeSoftware() {
+      const grid = byId('cesps-home-software-grid');
+      if (!grid) return;
+      grid.innerHTML = servicesCatalog.map((srv) => `
+        <article class="surface-card rounded-xl p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-md bg-theme-accent font-label text-label-sm">${srv.software}</span>
+              <span class="font-label text-label-sm text-theme-soft">${srv.tag}</span>
+            </div>
+            <h3 class="font-title text-title-lg text-theme-ink m-0">${srv.tag}</h3>
+            <p class="font-body text-body-md text-theme-soft m-0">${srv.summary}</p>
+          </div>
+          <button type="button" onclick="cespsOpenServiceDetail('${srv.software}')" class="w-full h-10 px-4 rounded-full pill-theme font-label text-label-lg">
+            Detail Jasa &amp; Kursus ${srv.software}
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function renderLegality() {
+      const grid = byId('cesps-legality-grid');
+      if (!grid) return;
+      grid.innerHTML = legalityDocs.map((doc, idx) => `
+        <article class="surface-soft-box rounded-lg p-5 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-md pill-theme font-label text-label-sm">${doc.badge}</span>
+              <span class="font-label text-label-sm text-theme-soft">0${idx + 1}</span>
+            </div>
+            <h3 class="font-title text-title-md text-theme-ink m-0">${doc.title}</h3>
+            <p class="font-body text-body-md text-theme-soft m-0">${doc.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-light-outline-variant/20 font-label text-label-sm text-theme-accent">
+            &#10003; Tersedia / Siap Dilampirkan
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderServices(filter = 'all') {
+      const grid = byId('cesps-services-detail-grid');
+      if (!grid) return;
+      const items = filter === 'all' ? servicesCatalog : servicesCatalog.filter((s) => s.software === filter);
+      grid.innerHTML = items.map((srv) => `
+        <article class="surface-soft-box rounded-xl p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3.5 py-1 rounded-full bg-theme-accent font-label text-label-lg">${srv.software}</span>
+              <span class="font-label text-label-sm text-theme-soft">${srv.tag}</span>
+            </div>
+            <div class="space-y-2">
+              <div class="font-label text-label-sm text-theme-accent">1. LAYANAN PENGERJAAN PROYEK:</div>
+              <ul class="space-y-1.5 font-body text-body-md text-theme-soft">
+                ${srv.projectServices.map((item) => `<li>&#10003; ${item}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="surface-card rounded-lg p-3.5 space-y-1">
+              <div class="font-label text-label-sm text-theme-accent">2. Jasa Bimbingan &amp; Mengajarkan ${srv.software}:</div>
+              <p class="font-body text-body-md text-theme-soft m-0">${srv.teachingSyllabus}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="cespsOrderSpecificService('${srv.software}', 'Jasa Gambar Teknik / Pemodelan Proyek')" class="h-10 px-3 rounded-full border-0 bg-theme-accent font-label text-label-sm">
+              Pesan Jasa
+            </button>
+            <button type="button" onclick="cespsOrderSpecificService('${srv.software}', 'Jasa Belajar & Bimbingan Aplikasi (Privat/Kursus)')" class="h-10 px-3 rounded-full pill-theme font-label text-label-sm">
+              Belajar ${srv.software}
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    window.cespsFilterServices = function (sw) {
+      appEl.querySelectorAll('.srv-tab').forEach((btn) => {
+        if (btn.dataset.srvFilter === sw) {
+          btn.classList.add('bg-theme-accent');
+          btn.classList.remove('surface-soft-box', 'text-theme-ink');
+        } else {
+          btn.classList.remove('bg-theme-accent');
+          btn.classList.add('surface-soft-box', 'text-theme-ink');
+        }
+      });
+      renderServices(sw);
+    };
+
+    window.cespsOpenServiceDetail = function (softwareName) {
+      window.cespsSwitchWindow('services');
+      window.cespsFilterServices(softwareName);
+    };
+
+    window.cespsOrderSpecificService = function (softwareName, mode) {
+      window.cespsSwitchWindow('contact');
+      const modeSelect = byId('cesps-c-mode');
+      const swSelect = byId('cesps-c-software');
+      modeSelect.value = mode;
+      for (let i = 0; i < swSelect.options.length; i++) {
+        if (swSelect.options[i].value.startsWith(softwareName)) {
+          swSelect.selectedIndex = i;
+          break;
+        }
+      }
+    };
+
+    window.cespsOpenTrainingOrder = function (packageTitle) {
+      window.cespsSwitchWindow('contact');
+      byId('cesps-c-mode').value = 'Jasa Belajar & Bimbingan Aplikasi (Privat/Kursus)';
+      byId('cesps-c-detail').value = `Saya tertarik mendaftar program: ${packageTitle}. Mohon informasi jadwal dan silabus belajarnya.`;
+    };
+
+    function renderConstructionGalleries() {
+      const homeGrid = byId('cesps-construction-gallery-home');
+      const srvGrid = byId('cesps-construction-gallery-services');
+      if (homeGrid) {
+        homeGrid.innerHTML = constructionPhotos.map((photo, idx) => `
+          <div onclick="cespsOpenPhotoModal(${idx})" role="button" tabindex="0" class="cursor-pointer group surface-card rounded-xl overflow-hidden">
+            <div class="relative overflow-hidden">
+              <img src="${photo.img}" onerror="this.onerror=null;this.src='${photo.fallback}';" alt="${photo.title}" class="w-full h-44 object-cover block group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-dark-surface/85 text-dark-primary font-label text-label-sm">${photo.softwareUsed}</span>
+            </div>
+            <div class="p-4 space-y-1">
+              <h3 class="font-title text-title-md text-theme-ink m-0">${photo.title}</h3>
+              <p class="font-body text-body-md text-theme-soft m-0 line-clamp-2">${photo.desc}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+      if (srvGrid) {
+        srvGrid.innerHTML = constructionPhotos.slice(0, 3).map((photo, idx) => `
+          <div onclick="cespsOpenPhotoModal(${idx})" role="button" tabindex="0" class="cursor-pointer group surface-soft-box rounded-xl overflow-hidden">
+            <img src="${photo.img}" onerror="this.onerror=null;this.src='${photo.fallback}';" alt="${photo.title}" class="w-full h-48 object-cover block group-hover:scale-105 transition-transform duration-500" />
+            <div class="p-4 space-y-1">
+              <div class="font-label text-label-sm text-theme-accent">${photo.softwareUsed}</div>
+              <h3 class="font-title text-title-md text-theme-ink m-0">${photo.title}</h3>
+              <p class="font-body text-body-md text-theme-soft m-0">${photo.desc}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    window.cespsOpenPhotoModal = function (index) {
+      const photo = constructionPhotos[index];
+      if (!photo) return;
+      byId('cesps-modal-badge').textContent = `DOKUMENTASI LOKASI KONSTRUKSI • ${photo.softwareUsed}`;
+      byId('cesps-modal-body').innerHTML = `
+        <div class="space-y-4">
+          <img src="${photo.img}" onerror="this.onerror=null;this.src='${photo.fallback}';" alt="${photo.title}" class="w-full max-h-96 object-cover rounded-lg block" />
+          <div class="space-y-1">
+            <h3 class="font-headline text-headline-md text-theme-ink m-0">${photo.title}</h3>
+            <div class="font-label text-label-sm text-theme-accent">Lokasi: ${photo.location}</div>
+            <p class="font-body text-body-md text-theme-soft pt-1 m-0">${photo.desc}</p>
+          </div>
+        </div>
+      `;
+      byId('cesps-universal-modal').classList.remove('hidden');
+    };
+
+    window.cespsCloseUniversalModal = function () {
+      byId('cesps-universal-modal').classList.add('hidden');
+    };
+
+    window.cespsOnContactFileChange = function (input) {
+      if (input.files && input.files[0]) {
+        byId('cesps-c-file-name').textContent = `File dipilih: ${input.files[0].name}`;
+        byId('cesps-c-file-info').classList.remove('hidden');
+      }
+    };
+
+    window.cespsClearContactFile = function () {
+      byId('cesps-c-file').value = '';
+      byId('cesps-c-file-info').classList.add('hidden');
+    };
+
+    const formEl = byId('cesps-contact-service-form');
+    if (formEl) {
+      formEl.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = byId('cesps-c-name').value.trim();
+        const wa = byId('cesps-c-wa').value.trim();
+        const detail = byId('cesps-c-detail').value.trim();
+        const msgBox = byId('cesps-c-status-msg');
+        if (!name || !wa || !detail) {
+          msgBox.className = 'rounded-lg p-4 font-body text-body-md surface-soft-box text-theme-ink';
+          msgBox.innerHTML = '<strong>Mohon lengkapi data wajib:</strong> Nama, Nomor WhatsApp, dan Detail Proyek/Materi harus diisi.';
+          msgBox.classList.remove('hidden');
+          return;
+        }
+        const mode = byId('cesps-c-mode').value;
+        const sw = byId('cesps-c-software').value;
+        msgBox.className = 'rounded-lg p-4 font-body text-body-md pill-theme space-y-1';
+        msgBox.innerHTML = `
+          <div class="font-title text-title-md">&#10003; Permintaan Anda Berhasil Diterima!</div>
+          <p class="m-0">Terima kasih <strong>${name}</strong>. Permintaan untuk <strong>${mode}</strong> pada aplikasi <strong>${sw}</strong> telah tercatat. Klik tombol <strong>Langsung Chat WhatsApp</strong> untuk terhubung segera dengan tim kami.</p>
+        `;
+        msgBox.classList.remove('hidden');
+      });
+    }
+
+    window.cespsForwardContactToWhatsApp = function () {
+      const name = byId('cesps-c-name').value.trim() || 'Calon Klien / Peserta';
+      const mode = byId('cesps-c-mode').value;
+      const sw = byId('cesps-c-software').value;
+      const detail = byId('cesps-c-detail').value.trim() || 'Mohon info konsultasi layanan / pelatihan.';
+      const fileInput = byId('cesps-c-file');
+      const fileText = (fileInput.files && fileInput.files[0]) ? `\n- Lampiran: ${fileInput.files[0].name}` : '';
+      const text = `Halo Civil Engineering Software Professional Services,\n\nNama: ${name}\nJenis Layanan: ${mode}\nAplikasi: ${sw}${fileText}\nDetail Kebutuhan: ${detail}`;
+      window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    };
+
+    const mobileToggle = byId('cesps-mobile-menu-toggle');
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', () => {
+        byId('cesps-mobile-nav-drawer').classList.toggle('hidden');
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') window.cespsCloseUniversalModal();
+    });
+
+    // Jalankan render segera (aman untuk WordPress baik sebelum maupun sesudah DOMContentLoaded)
+    function initCespsApp() {
+      renderHomeSoftware();
+      renderLegality();
+      renderServices('all');
+      renderConstructionGalleries();
+      sizeFog();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCespsApp);
+    } else {
+      initCespsApp();
+    }
+  })();
+</script>
